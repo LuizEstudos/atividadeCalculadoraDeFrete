@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Frete</title>
+</head>
+<body>
+    
+    <h2> Adicionar Campos e Calcular </h2>
+    <!-- in -->
+
+    <label> Km:  
+        <input type="number" id="inKm">
+    </label>
+
+    <label> Km/Litros:
+        <input type="number" id="inLitrosPorKm">
+    </label>
+    <label> valor Diesel:
+        <input type="number" id="inValDiesel">
+    </label>
+
+    <label> Frete/Ton:
+        <input type="number" id="inFreteTon">
+    </label>
+    <label> Peso:
+        <input type="number" id="inPeso">
+    </label>
+
+    <label> Comissão:
+        <input type="number" id="inComissao">
+    </label>
+
+    <label> Pedagio:
+        <input type="number" id="inPedagio">
+    </label>
+
+    <!-- out -->
+    <label>Valor do combustível: <span id="outValorDieselTotal">0</span> </label>
+    <label>Frete total : <span id="outFreteTotal">0</span> </label>
+    <label>Comissão : <span id="outComissaoTotal">0</span> </label>
+    <label>Ganho por Kilometro: <span id="outGanhoPorKm">0</span>  </label>
+
+    <label>Frete Liquido: <span id="outFreteLiquido">0</span>  </label>
+    
+
+
+
+    <button onclick = "calcular()">Calcular</button>
+
+
+    <h3>Resultado: <span id="resultado">0</span>  </h3>
+
+    <script>
+
+        function calcular() {
+            console.log("calcular                ########")
+
+            let km = Number( document.getElementById("inKm").value ) || 0;
+            let litrosPorKm = Number(document.getElementById("inLitrosPorKm").value) || 0;
+            let valorDiesel = Number(document.getElementById("inValDiesel").value) || 0;
+            let freteTon = Number(document.getElementById("inFreteTon").value) || 0;
+            let peso = Number(document.getElementById("inPeso").value) || 0;
+            let comissao = Number(document.getElementById("inComissao").value) || 0;
+            let pedagio = Number(document.getElementById("inPedagio").value) || 0;
+
+            let el_ValorDieselTotal = document.getElementById( "outValorDieselTotal" );
+            let el_FreteTotal    = document.getElementById("outFreteTotal");
+            let el_ComissaoTotal      = document.getElementById("outComissaoTotal");
+            let el_GanhoPorKm    = document.getElementById("outGanhoPorKm");
+            let el_FreteLiquido = document.getElementById("outFreteLiquido");
+            let valorDieselTotal = (km / litrosPorKm) * valorDiesel ||0.00;
+            let freteTotal  = freteTon * peso ||0.00;
+            let comissaoTotal    = freteTotal * comissao ||0.00;
+            let ganhoPorKm  = freteTotal / km ||0.00;
+            let freteLiquido  = freteTotal - valorDieselTotal - comissaoTotal - pedagio ||0;
+
+            el_ValorDieselTotal.textContent = valorDieselTotal.toFixed(2);
+            el_FreteTotal.textContent       = freteTotal.toFixed(2);
+            el_ComissaoTotal.textContent         = comissaoTotal.toFixed(2);
+            el_GanhoPorKm.textContent       = ganhoPorKm.toFixed(2);
+            el_FreteLiquido.textContent       = freteLiquido.toFixed(2);   
+
+
+
+
+        }
+
+        // function calcular() {
+        //     let v1 = Number( document.getElementById("valor1").value ) || 0;
+        //     let v2 = Number( document.getElementById("valor2").value ) || 0;
+
+        //     let soma = v1 + v2;
+        //     document.getElementById("resultado").textContent = soma
+        // }
+
+    </script>
+
+
+</body>
+</html>
+
